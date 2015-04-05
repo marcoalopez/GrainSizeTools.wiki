@@ -27,6 +27,7 @@ Since the approach of the script is based on the estimate of grain sectional are
 >
 Python is a general-purpose high-level interpreted programming language characterized by a clear syntax (i.e. highly readable language) and ease of learning. In addition, python language have other advantages such as i) there is free and open-source; ii) the language is interpreted. This means that there is no need to compile and that the underlying computer language run on all different platforms (Windows, Mac OS X, Linux or Unix); iii) there are a large number of open and freely available scientific libraries, such as [Numpy][3], [Scipy][4], [MatplotLib][5], [Ipython][6] or [Pandas][7], that provides and interactive environment for algorithm development, data analysis, data visualization and numeric computation; and iv) Python is becoming increasingly popular in academia and science in general.
 >
+
 ### **A brief tutorial on how to use the script**
 
 > **Note**
