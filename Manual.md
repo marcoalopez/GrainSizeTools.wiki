@@ -2,21 +2,6 @@
 
 GrainSizeTools script manual
 ===================
-*GrainSizeTools* is a free open-source cross-platform script written in [Python][1] that provides a number of tools with the aim of characterizing the population of grain sizes in dynamically recrystallized mylonites. The script is suitable to use in paleopiezometry studies using different parameters as well as to derive the actual population of grain sizes from thin sections. The script requires the previous measurement of the grain sectional areas from a thin section. There is no need of previous knowledge of Python language to use the script and get the results. For advanced users, the script is organized in a modular way using Python functions, which facilitates to modify, reuse or extend the code.
-
-Features
--------------
-
-- It allows to load text files -txt or csv- with the sectional areas of the grains
-- It allows to calculate the apparent diameters of the grains from the sectional areas via the equivalent circular diameter
-- It allows to correct the diameters calculated by adding the perimeter of the grains
-- It returns the mean, the median and the area-weighted grain size of the apparent population of grain sizes.
-- It returns the peak of the frequency grain size via the Gaussian kernel density estimator and the central values of the modal intervals in the number- and area-weighted approaches
-- The script implements several algorithms to estimate the optimal bin size of the histogram and the bandwidth of the Gaussian KDE based on population features
-- It estimates the actual 3D populations of grains from the population of apparent (2D) grain sizes using the Scheil-Schwartz-Saltykov method to unfold the 2D population. Similar to the *StripStar* script.
-- It produces ready-to-publish plots, allowing to save the graphical output as a bitmap or vector images.
-
-----------
 Table of contents
 -------------
 [TOC]
@@ -26,7 +11,7 @@ Requirements
 
 The scripts requires Python 2.7.x or 3.4.x and the scientific libraries [*Numpy*][2], [*Scipy*][3] and [*Matplotlib*][4] installed in the system. We recommend installing the [Continuum Anaconda][5] or the [Enthought Canopy][6] (maybe more easy-friendly for newbies) distributions since they are free (at least the basic versions) and provide the most popular python scientific packages including those named above. Both packages also provide academic free licenses for more advanced versions. In case you have space problems, there is a distribution named [miniconda][7] that only installs the packages that you choose/need.
 
-Since the approach of the script is based on the estimate of grain sectional areas of the grains from a thin section, it is necessary to measure in advance the areas of the grains and store the data in a text file to use the script and derive the grain size. To measure the grain sectional areas, we highly encourage you to use the [*ImageJ*][8] program or similar since there are public-domain java-based image processing programs widely used for scientific research that runs on Windows, Mac OS X and Linux platforms. The aim of this text is not to describe how to measure the grain areas with the *ImageJ* application or similar but how to treat the data obtained from these applications. If you are not familiarized with the *ImageJ* application don't worry, there are many tutorials on the web. Just search the web the terms *'ImageJ'* and *'areas'* in your favorite search engine and you will find your answers. Furthermore, you have a quick tutorial here (*available soon*).
+Since the approach of the script is based on the estimate of grain sectional areas of the grains from thin sections, it is necessary to measure in advance the areas of the grains and store the data in a text file to use the script and derive the grain size. To measure the grain sectional areas, we highly encourage you to use the [*ImageJ*][8] program or similar since there are public-domain java-based image processing programs widely used for scientific research that runs on Windows, Mac OS X and Linux platforms. The aim of this text is not to describe how to measure the grain areas with the *ImageJ* application or similar but how to treat the data obtained from these applications. If you are not familiarized with the *ImageJ* application don't worry, there are many tutorials on the web. Just search the web the terms *'ImageJ'* and *'areas'* in your favorite search engine and you will find your answers. Furthermore, you have a quick tutorial here (*available soon*).
 
 > **Why Python?**
 >
@@ -43,7 +28,7 @@ A brief tutorial on how to use the script
 
 ### *Running the script*
 
-Once the required software is installed in your system (see requirements above) and the script downloaded, the first thing is to open the script in a Python editor such as the Canopy editor -if you installed the Enthought Canpopy package-, the IDLE -the Python default editor- or Spyder -a scientific Python development environment that comes with the Anaconda package-. Then, to use the script, it is necessary to run the code. For this, if you are in the Canopy environment just click on the play green icon or go to the *Run* menu and click on “Run file” (Fig. 1). If you open the script in the IDLE, just press F5 or go to Run menu and click “Run module” (Fig. 1).
+Once the required software is installed in your system (see requirements above) and the script downloaded, the first thing is to open the script in a Python editor such as the Canopy editor -if you installed the Enthought Canpopy package-, the IDLE -the Python default editor- or the Spyder editor -a scientific Python development environment that comes with the Anaconda package-. Then, to use the script, it is necessary to run the code. For this, if you are in the Canopy environment just click on the play green icon or go to the *Run* menu and click on “Run file” (Fig. 1). If you open the script in the IDLE, just press F5 or go to Run menu and click “Run module” (Fig. 1).
 
 ![Figure 1. Run a script in the Canopy editor (left) and in the IDLE editor (right)](https://dl.dropboxusercontent.com/u/21191101/RunScript_Canopy.jpg)
 *Figure 1. Run a script in the Canopy editor (left) and in the IDLE editor (right)*
@@ -58,7 +43,7 @@ See release notes in the Readme.txt file
 
 ### *Organization of the script*
 
-Now we can use the different functions implemented within the script to derive different parameters and values from the population of grain sectional areas. A Python function looks like this in the editor: 
+The script is organized in a modular way using Python functions. This facilitates to modify, reuse or extend the code if required. A Python function looks like this in the editor: 
 
 ```python
 def calc_diameters(areas, addPerimeter = 0):
@@ -84,7 +69,7 @@ def calc_diameters(areas, addPerimeter = 0):
 
 Briefly, the name following the Python keyword ```def``` - in this example ```calc_diameters```- is the function name. Within the parentheses following the function name are the formal parameter/s of the function -the input/s-. In this case there are two inputs, the array with the areas of the grains measured and the perimeter needed to correct the size of the grains. The text between the triple quotation marks provide information about the function, which in this case describes the conditions that must be met by the users and the output obtained. Below this, there is the code block.
 
-As we shall see, the names of the Python functions defined in the script are intuitive and self-explanatory. To obtain the results, it is only necessary to use four of all the functions implemented within the script (specifically, the first four). For function details, see the section **"Specifications of main functions in the GrainSizeTools script"**.
+The names of the Python functions defined in the script are intuitive and self-explanatory. To obtain the results, it is only necessary to use four of all the functions implemented within the script (specifically, the first four). For function details, see the section **"Specifications of main functions in the GrainSizeTools script"**.
 
 ### *Using the script to derive grain size*
 
@@ -141,7 +126,7 @@ This example means that for each apparent diameter calculated from the sectional
 
 Once the sectional areas and the apparent grain sizes are loaded into memory, we have two choices: (1) estimate a single value of grain size for paleopiezometry/paleowattometry studies, or (2) derive the actual 3D population of grain sizes from the population of apparent 2D grain sizes using the Scheil-Schwartz-Saltykov algorithm. 
 
-#### *Obtaining a single value of grain size (paleopiezometry studies)*
+### *Obtaining a single value of grain size (paleopiezometry studies)*
 
 In case we have to obtain a single value of grain size, we need to invoke the function ```find_grain_size```as follows:
 
@@ -149,7 +134,7 @@ In case we have to obtain a single value of grain size, we need to invoke the fu
 >>> find_grain_size(areas, diameters)
 ```
 
-Note that contrary to what was shown so far, the function is called directly in the Python shell since it is not necessary to store any data into a variable . The inputs are the arrays with the areas and diameters previously stored into memory and, if desired, the bin size. As specified in [Lopez-Sanchez and Llana-Fúnez (*in disscussion*)](http://bit.ly/1ND45Sw) and within the specification of the function, the function uses by default the Freedman-Diaconis rule (Freedman and Diaconis 1981) to estimate an optimal bin size for the histogram. If we want to use the Scott rule (Scott 1979) instead or an *ad hoc* bin size, it can be do it as follows:
+Note that contrary to what was shown so far, the function is called directly in the Python shell since it is not necessary to store any data into a variable . The inputs are the arrays with the areas and diameters previously stored into memory and, if desired, the bin size. As specified in [Lopez-Sanchez and Llana-Fúnez (*2015*)](http://bit.ly/1ND45Sw) and within the specification of the function, the function uses by default the Freedman-Diaconis rule (Freedman and Diaconis 1981) to estimate an optimal bin size for the histogram. If we want to use the Scott rule (Scott 1979) instead or an *ad hoc* bin size, it can be do it as follows:
 
 ```python
 >>> find_grain_size(areas, diameters, binsize = ‘Scott’)
@@ -167,41 +152,46 @@ After pressing the enter key, the function will return a number of different val
 
 Furthermore, a new window with the number and area weighted plots appear (Fig. 4), showing the location of the different grain sizes estimated. The advantages and disadvantages of these plots are explained in [Lopez-Sanchez and Llana-Fúnez 2015][11]. You can save the plots by clicking the floppy disk icon and save it as bitmap (8 file types to choose) or vector images (5 file types to choose) in case you need to post-edit the plots. Another interesting option is to modify the plot within the *Matplotlib* environment before saving. For this, just click the green tick icon and choose the subplot you want to modify. A new window appear with several options.
 
-#### *Derive the actual 3D population of grains*
+![Figure 4. Number- and area-weighted plots](https://dl.dropboxusercontent.com/u/21191101/figure_1.png)
+*Figure 4. Number- and area-weighted plots*
+
+### *Derive the actual 3D population of grains*
 
 To derive the actual 3D population of grain sizes using the Scheil-Schwartz-Saltykov algorithm, we need to invoke the function ```derive3D```as follows:
 
 ```python
 >>> derive3D(diameters, numbins=15)
 ```
-The inputs are an array with the apparent diameters of the grains and the number of bins/classes of the histogram. If the number of bins is not declared is set to ten by default. To define the number of classes, the user can use any positive integer value. However, it is advisable to choose a number between 5 and 20 (see below for details). After pressing the enter key, the function will return the bin size estimated and an array with the normalized frequencies of the different classes. Also, a new window with two plots appear (Fig 5). On the left, the derived 3D grain size distribution in a form of the histogram and, on the right, a volume-weighted cumulative density plot. The latter allow the user to estimate by eyeballing which percentage of volume is occupied by a range of grain sizes.
+The inputs are an array with the apparent diameters of the grains and the number of bins/classes of the histogram. If the number of bins is not declared is set to ten by default. To define the number of classes, the user can use any positive integer value. However, it is advisable to choose a number between 5 and 20 (see below for details). After pressing the enter key, the function will return the bin size estimated and an array with the normalized frequencies of the different classes. Also, a new window with two plots appear (Fig 5). On the left, the derived 3D grain size distribution in a form of the histogram and, on the right, a volume-weighted cumulative density plot. The latter allow the user to estimate by eyeballing which percentage of volume is occupied by a defined range of grain sizes.
 
-Regarding the number of bins/classes, it depends on a number of factors such as the length or the features of the data set and, therefore, there is no best number of bins. Previous works using the Scheil-Schwartz-Saltykov algorithm proposed -based on experience- to use between 10 to 20 classes (e.g. Exner 1972) or even fewer than ten classes (e.g. Higgins 2000). So far, no method (i.e. algorithm) appears to be generally best for choosing an optimal number of classes (or bin size) from a particular population of apparent diameters. Hence, the only way to proceed is to use a strategy of trial and error to find which is the maximum number of classes that produces a consistent result. In figure 6, we try to explain graphically and with a brief explanation what a consistent result looks like in the case of a dynamic recrystallized mylonite making some asumptions.
+![Figure 5. 3D grain size distribution](https://dl.dropboxusercontent.com/u/21191101/figure_2.png)
+*Figure 5. Derived 3D grain size distribution and volume-weighted cumulative grain size distribution*
 
-As a last cautionary note, to unfold the distribution of apparent diameters into the actual 3D distribution applying a Saltykov-type method/algorithm, large samples are required (n ~ 1000 or larger) to generally obtain consistent results.
+Regarding the number of bins/classes, it depends on a number of factors such as the length or the features of the data set and, therefore, there is no best number of bins. Previous works using the Scheil-Schwartz-Saltykov algorithm proposed -based on experience- to use between 10 to 20 classes (e.g. Exner 1972) or even fewer than ten classes (e.g. Higgins 2000). So far, no method (i.e. algorithm) appears to be generally best for choosing an optimal number of classes (or bin size) from a particular population of apparent diameters. Hence, the only way to proceed is to use a strategy of trial and error to find which is the maximum number of classes that produces a consistent result. In figure 6 (**available soon**), we try to explain graphically and with a brief explanation what a consistent result looks like in the case of a dynamic recrystallized mylonite making some asumptions. As a last cautionary note, to unfold the distribution of apparent diameters into the actual 3D distribution applying a Saltykov-type method/algorithm, large samples are required (n ~ 1000 or larger) to generally obtain consistent results.
 
-> ### *Other methods of interest*
+#### *Other methods of interest*
 
-> **Calculate the mean of an array stored**
->```mean(*the name of the variable*)```
+**Calculate the mean of an array stored**
+```>>> mean(*the name of the variable*)```
 
-> **Calculate the standard deviation of an array stored**
->```std(*the name of the variable*)```
+**Calculate the standard deviation of an array stored**
+```>>> std(*the name of the variable*)```
 
-> **Merge two or more data sets** (or Numpy arrays)
+**Merge two or more data sets**
 
-> A useful method to merge two or more data sets implemented in *Numpy* is called *hstack*, which stack arrays in sequence as follows:
+A useful *Numpy* method to merge two or more data sets is called ```hstack```, which stack arrays in sequence as follows:
 
-> ```np.hstack((*Name of the array1*, *name of the Array2*,...))```
+```>>> np.hstack((*Name of the array1*, *name of the Array2*,...))```
 
-> ***Note the use of double parenthesis***
+***Note the use of double parenthesis***
 
->As an example if we have two data sets and we want to merge the areas and the diameters estimated in a single variable we write into the Python shell (variable names are just a random example):
+As an example if we have two data sets and we want to merge the areas and the diameters estimated in a single variable we write into the Python shell (variable names are just a random example):
 
->```AllAreas = np.hstack((areas1, areas2))
-AllDiameters = np.hstack((diameters1, diameters2))```
+```>>> AllAreas = np.hstack((areas1, areas2))```
+```>>> AllDiameters = np.hstack((diameters1, diameters2))```
 
-> Note that in this example we merged the original data sets into a two new variables named *AllAreas* and *AllDiameters* respectively. This means that we do not overwrite any of the original data sets and we can used later if required.
+
+Note that in this example we merged the original data sets into a two new variables named ```AllAreas``` and ```AllDiameters``` respectively. This means that we do not overwrite any of the original data sets and we can used later if required.
 
 ----------
 
@@ -219,10 +209,10 @@ Load the data from a text file (txt or csv).
 > **Returns**:
 > An numpy array with the values loaded (e.g the areas or the diameters of the sectional grains).
 
-*Note: In this case, **importdata** is just a function that uses and renames a Numpy method called "genfromtxt". We opted to write our own function to allow specification within the script and simplify things. The user can be call "genfromtxt" directly instead of "importdata" if desired. More information about the "genfromtxt" of "loadfromtxt" Numpy methods can be found [here](http://docs.scipy.org/doc/numpy/reference/generated/numpy.genfromtxt.html) or [here](http://docs.scipy.org/doc/numpy/reference/generated/numpy.loadtxt.html)*
+*Note: In this case, **importdata** is just a function that uses and renames a Numpy method called "genfromtxt". We opted to write our own function to allow specification within the script and simplify things. The user can be call "genfromtxt" or "loadfromtxt" directly instead of "importdata" if desired. More information about the "genfromtxt" of "loadfromtxt" Numpy methods can be found [here](http://docs.scipy.org/doc/numpy/reference/generated/numpy.genfromtxt.html) or [here](http://docs.scipy.org/doc/numpy/reference/generated/numpy.loadtxt.html)*
 
 ####**calc_diameters** (*areas, addPerimeter = 0*)
-Calculate the diameters from the sectional areas via the equivalent circular diameter: $$ d = 2\sqrt{{area}/{\pi}} $$  assuming that the grains have near equant shapes.
+Calculate the diameters from the sectional areas via the equivalent circular diameter assuming that the grains have near-equant shapes.
 
 > **Parameters:**
 > 
@@ -254,7 +244,7 @@ Estimate a representative numeric value of grain size from the population of app
 > A number of grain size values to use in paleopiezometry or paleowattometry studies and the number and area-weighted plots. The values includes the mean, the median and the area-weighted mean grain size and the frequency peak via the Gaussian kernel density estimator (preferred option) and the mid-poind of the modal interval. It also provides other values of interest such as the bin size and bandwidth estimated and the methods chosen.
 
 ####**derive3D** (*diameters, numbins*)
-Estimates the actual 3D populations of grains from the population of apparent (2D) grain sizes using the Scheil-Schwartz-Saltykov method to unfold the 2D population.
+Estimates the actual 3D populations of grains from the population of apparent (2D) grain sizes using the Scheil-Schwartz-Saltykov method to unfold the apparent 2D population of grain sizes.
 
 > **Parameters:**
 > 
@@ -272,27 +262,24 @@ Estimates the actual 3D populations of grains from the population of apparent (2
 References
 -------------
 
+Exner HE (1972) [Analysis of Grain- and Particle-Size Distributions in Metallic Materials.](http://www.maneyonline.com/doi/citedby/10.1179/imtlr.1972.17.1.25) *International Metallurgical Reviews* 17, 25-42.
+
 Freedman D and Diaconis P (1981) [On the histogram as a density estimator: L2 theory.](http://link.springer.com/article/10.1007%2FBF01025868?LI=true) 
 *Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete* 57, 453–476
 
-Heilbronner R and Bruhn D (1998) [The influence of three-dimensional grain size distributions on the rheology of polyphase rocks.](http://www.sciencedirect.com/science/article/pii/S0191814198000108) *Journal of Structural Geology* 20:695–705
+Heilbronner R and Bruhn D (1998) [The influence of three-dimensional grain size distributions on the rheology of polyphase rocks.](http://www.sciencedirect.com/science/article/pii/S0191814198000108) *Journal of Structural Geology* 20, 695–705
 
-Higgins MD (2000) [Measurement of crystal size distributions.](http://ammin.geoscienceworld.org/content/85/9/1105.short) *American Mineralogist* 85:1105-1116
+Higgins MD (2000) [Measurement of crystal size distributions.](http://ammin.geoscienceworld.org/content/85/9/1105.short) *American Mineralogist* 85, 1105-1116
 
-Lopez-Sanchez MA and Llana-Funez S (2015) [An evaluation of different measures of dynamically recrystallized grain size for paleopiezometry or paleowattometry studies][11]. *Solid Earth*...
+Lopez-Sanchez MA and Llana-Funez S (2015) [An evaluation of different measures of dynamically recrystallized grain size for paleopiezometry or paleowattometry studies][11]. *Solid Earth Disscussions*
 
 Scott DW (1992) [Multivariate Density Estimation: Theory, Practice, and Visualization.](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-0471547700.html) John Wiley & Sons, New York, Chicester
 
 Silverman BW (1986) [Density estimation for statistics and data analysis. Monographs on Statistics and Applied Probability](http://ned.ipac.caltech.edu/level5/March02/Silverman/Silver_contents.html), Chapman and Hall, London.
 
-
-
+----------
 
 Written with [StackEdit](https://stackedit.io/).
-
-```
-<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML"></script>
-```
 
 
   [1]: https://www.python.org/
