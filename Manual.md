@@ -75,7 +75,7 @@ The names of the Python functions defined in the script are intuitive and self-e
 
 The **first step** is to load the stored data. It is assumed that previously to this step, it was calculated the sectional areas using an image analysis software and save the results as a txt or csv file (Fig. 3).
 
-![Figure 3. Format of the txt file](https://dl.dropboxusercontent.com/u/21191101/notebook.jpg style='width: 250px)
+![Figure 3. Format of the txt file style='width: 250px](https://dl.dropboxusercontent.com/u/21191101/notebook.jpg)
 
 *Figure 3. Format of the txt file*
 
