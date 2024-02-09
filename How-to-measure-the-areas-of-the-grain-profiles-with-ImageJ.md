@@ -21,6 +21,7 @@ The list of techniques that make possible the transition from a raw image to a g
 Once the grain segmentation is done, it is crucial to ensure that the pixel boundaries of the grain are at least two or three pixels wide (Fig. 2). This will prevent the formation of undesirable artefacts since when two black pixels belonging to two different grains are placed adjacent to each other, both grains will be considered the same grain by the image analysis software.
 
 <img src="https://raw.githubusercontent.com/marcoalopez/GrainSizeTools/master/FIGURES/Fig_PS_pixels.png" width="500">  
+
 *Figure 2. Detail of grain boundaries in a grain boundary map. The figure shows the boundaries (in white) between three grains in a grain boundary map. The squares represent the pixels in the image. The boundaries are two pixels wide approximately.*
 
 ### *Measuring the areas of the grain profiles*
