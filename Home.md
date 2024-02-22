@@ -1,4 +1,4 @@
-Welcome to the GrainSizeTools wiki! Use the panel on the right to navigate through the documentation.
+Welcome to the GrainSizeTools wiki! Use the panel on the right (or below) to navigate through the documentation.
 
 > [!CAUTION]
 > This wiki page is under development and the methods presented here may not be implemented in the current version of the script. Please use the documentation referenced on the website until the new version of the script is announced (to be released in 2024).
