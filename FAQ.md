@@ -15,18 +15,6 @@ Specifically, this script is designed for individuals who:
 
 > For igneous studies involving tabular grains far from near-equant objects, we recommend other approaches such as those implemented in the *CSDCorrections* software (Higgins 2000). See the references list section for details.
 
-## What measure of central tendency (i.e. average) do I have to use?
-
-The choice of the measure depends on your specific goals and dataset. Here are some guidelines based on [Lopez-Sanchez (2020)](https://doi.org/10.1016/j.jsg.2020.104042):
-
-- **Geometric mean:** This is recommended, especially for lognormal-like populations, showing superior performance across asymmetry and sample sizes.
-- **Median:** Preferable when dealing with data contamination, such as outliers or observations from mixed distributions.
-- **Arithmetic mean:** the most backwards-compatible average due to its common use in the past. Theoretically, it outperforms the median in low to moderately skewed distributions (MSD < 1.7) as long the presence of extreme values (outliers) is limited. However, the estimation of error margins for the arithmetic mean can be problematic in real samples, making the geometric mean or median preferable.
-- **KDE-based mode:** Generally, this performs less effectively than other measures of central tendency. However, it remains robust in specific situations likely to occur in grain size studies, such as notable differences in resolution limits and size cut-offs. In these cases, it is the only useful measure of central tendency when comparing different sets of data.
-- **Root mean squared (RMS) or Area-weighted mean:** Avoid them, both tend to perform poorly.
-
-> For those aiming to use a specific piezometer, it is crucial to **use the same average used in the piezometric calibration**. If establishing a new calibration or summarizing the distribution, the provided guidelines can assist in selecting the most suitable measure. Additional details can be found [here](https://github.com/marcoalopez/marcoalopez.github.io/blob/master/docs/2020_JSG_SG_104042.pdf)
-
 ## When to use the standard deviation and the confidence interval for the average?
 
 That depends on the information you want to provide. If the message is on the spread of the grain size population (e.g. to compare between different grain size distributions) the standard deviation or the interquartile range is the metric you want. If the interest is in the precision of the average or in comparing averages between different grain size populations the confidence interval is your metric (e.g., when using paleopiezometers). More precisely:
@@ -35,7 +23,7 @@ The **standard deviation** (s.d.) is the typical difference between each value a
 
 The **standard error of the mean** (s.e.m.) is an estimate of how variable the means will be if the experiment or measure is repeated multiple times. The s.e.m. may serve to check whether sets of samples are likely to come from the same or a similar population. **Standard error describes an estimate**.
 
-The **95 % confidence interval** (C.I., 95%) means that the population mean will lie in this interval with 95% confidence. This metric is valuable when assessing the precision of the average or comparing averages between different grain size populations. It's like  saying, "We're 95% confident that the true average grain size falls  within this range." In simpler terms, it gives you a sense of how certain you can be about the average, considering the inherent variability in your data.
+The **95 % confidence interval** (C.I., 95%) means that the population mean will lie in this interval with 95% confidence. This metric is valuable when assessing the precision of the average or comparing averages between different grain size populations. It's like  saying, "We're 95% confident that the true average grain size falls within this range." In simpler terms, it gives you a sense of how certain you can be about the average, considering the inherent variability in your data.
 
 ## Why the grain size distribution plots produced by the GST script and the classic CSD charts do not use the same units on the y-axis? 
 
