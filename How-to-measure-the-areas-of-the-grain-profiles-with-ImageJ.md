@@ -1,11 +1,14 @@
-> **Before you start:** This tutorial assumes that you have installed the ImageJ application. If this is not the case, go [here](https://imagej.net/downloads) to download and install it. You can also install different flavours of the ImageJ application that will work similarly (see [here](https://imagej.net/software/) for a summary). As a cautionary note, this is not a detailed tutorial on image analysis methods using ImageJ, but a quick systematic tutorial on how to measure the areas of the grain profiles from a thin section to later estimate the grain size and grain size distribution using the GrainSizeTools script. If you are interested in image analysis methods (e.g. grain segmentation techniques, shape characterization, etc.) you should have a look at the list of references at the end of this tutorial.
+> [!WARNING]
+> This tutorial assumes that you have installed the ImageJ application. If this is not the case, go [here](https://imagej.net/downloads) to download and install it. You can also install different flavours of the ImageJ application that will work similarly (see [here](https://imagej.net/software/) for a summary).
+>
+> As a cautionary note, this is not a detailed tutorial on image analysis methods using ImageJ, but a quick systematic tutorial on how to measure the areas of the grain profiles from a thin section to later estimate the grain size and grain size distribution using the GrainSizeTools script. If you are interested in image analysis methods (e.g. grain segmentation techniques, shape characterization, etc.) you should have a look at the list of references at the end of this tutorial.
 
-### *Previous considerations on the Grain Boundary Maps*
+## *Previous considerations on the Grain Boundary Maps*
 
-Grain size in rocks are usually measured in thin sections (2D data) through image analysis such as grain boundary maps (Fig. 1).
+Grain size in rocks are usually measured on thin sections (2D data) through image analysis such as grain boundary maps (Fig. 1).
 
 ![Figure 1. An example of a grain boundary map](https://raw.githubusercontent.com/marcoalopez/GrainSizeTools/master/FIGURES/GBmap.png)  
-*Figure 1. An example of a grain boundary map*
+*Figure 1. A grain boundary map*
 
 These measures are mostly made on digital images consisting of pixels, known as a [raster graphic image](https://en.wikipedia.org/wiki/Raster_graphics). For example, in an 8-bit grayscale image, each pixel contains three values of information: its location in the image -their x and y coordinates- and its value of grey in a range that goes from 0 (black) to 255 (white) (i.e. it allows 256 different grey intensities). In a  binary image, commonly used for grain boundary maps (Fig. 1), only two possible values exist, 0 for black pixels (the grains) and 1 for white pixels (the grain boundary).
 
@@ -22,9 +25,9 @@ Once the grain segmentation is done, it is crucial to ensure that the pixel boun
 
 <img src="https://raw.githubusercontent.com/marcoalopez/GrainSizeTools/master/FIGURES/Fig_PS_pixels.png" width="500">  
 
-*Figure 2. Detail of grain boundaries in a grain boundary map. The figure shows the boundaries (in white) between three grains in a grain boundary map. The squares represent the pixels in the image. The boundaries are two pixels wide approximately.*
+*Figure 2. Detail of grain boundaries in a grain boundary map. The figure shows the boundaries (in white) between three grains in a grain boundary map. The squares represent the pixels in the image. The boundaries are two to three pixels wide approximately.*
 
-### *Measuring the areas of the grain profiles*
+## *Measuring the areas of the grain profiles*
 
 1) Open the grain boundary map with the ImageJ application
 
@@ -50,16 +53,16 @@ Once the grain segmentation is done, it is crucial to ensure that the pixel boun
 ![Figure 6. ImageJ I/O options window](https://raw.githubusercontent.com/marcoalopez/GrainSizeTools/master/FIGURES/Fig_ImageJ_IOoptions.png)  
 *Figure 6. ImageJ I/O options window.*
 
-### *List of useful references*
+## *List of useful references*
 
 **Note**: This list of references is not intended to be exhaustive in any way. It simply reflects some books, articles or websites that I find interesting on the topic. I intend to expand this list over time. Regarding the ImageJ application, there are many tutorials on the web, see for example [here](http://imagej.nih.gov/ij/docs/index.html) or [here](http://imagej.net/Category:Tutorials)
 
-Russ, J.C., 2011. The image processing handbook. CRC Press. Taylor & Francis Group
+> Russ, J.C., 2011. **The image processing handbook**. CRC Press. Taylor & Francis Group
+>
+> _This is a general-purpose book on image analysis written by professor John C. Russ from the Material Sciences and Engineering at North Carolina State University. Although the book is not specifically focused on structural geology, thin sections, or even rocks, it covers a wide variety of procedures in image analysis and contains very nice examples of image enhancement, segmentation techniques or shape characterization. I find the text very clear and well-written, so if you are looking for a general-purpose image analysis book, this is the best one I know._
 
-> This is a general-purpose book on image analysis written by professor John C. Russ from the Material Sciences and Engineering at North Carolina State University. Although the book is not specifically focused on structural geology, thin sections, or even rocks, it covers a wide variety of procedures in image analysis and contains very nice examples of image enhancement, segmentation techniques or shape characterization. I find the text very clear and well-written, so if you are looking for a general-purpose image analysis book, this is the best one I know.
-
-Heilbronner, R., Barret, S., 2014. Image Analysis in Earth Sciences. Springer-Verlag Berlin Heidelberg. doi:[10.1007/978-3-642-10343-8](http://link.springer.com/book/10.1007%2F978-3-642-10343-8)
-
-> This book focuses on image analysis related to Earth Sciences putting much emphasis on methods used in structural geology. The first two chapters deal with image processing and grain segmentation techniques using the software Image SXM, which is a different flavour of the ImageJ family applications (see [here](http://fiji.sc/ImageJ)).
+>Heilbronner, R., Barret, S., 2014. **Image Analysis in Earth Sciences**. Springer-Verlag Berlin Heidelberg. https://doi.org/10.1007/978-3-642-10343-8
+>
+> _This book focuses on image analysis related to Earth Sciences putting much emphasis on methods used in structural geology. The first two chapters deal with image processing and grain segmentation techniques using the software Image SXM, which is a different flavour of the ImageJ family applications (see [here](http://fiji.sc/ImageJ))._
 
 [return to GrainSizeTools website](https://marcoalopez.github.io/GrainSizeTools/)  
