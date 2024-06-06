@@ -3,29 +3,26 @@
 >
 > As a cautionary note, this is not a detailed tutorial on image analysis methods using ImageJ, but a quick systematic tutorial on how to measure the areas of the grain profiles from a thin section to later estimate the grain size and grain size distribution using the GrainSizeTools script. If you are interested in image analysis methods (e.g. grain segmentation techniques, shape characterization, etc.) you should have a look at the list of references at the end of this tutorial.
 
-## *Previous considerations on the Grain Boundary Maps*
+## *Previous considerations on Grain Maps*
 
-Grain size in rocks are usually measured on thin sections (2D data) through image analysis such as grain boundary maps (Fig. 1).
+Grain size in rocks is usually measured from sections (2D data, i.e. apparent grain size) using image analysis techniques, resulting in grain boundary maps similar to the one shown below
 
 ![Figure 1. An example of a grain boundary map](https://raw.githubusercontent.com/marcoalopez/GrainSizeTools/master/FIGURES/GBmap.png)  
-*Figure 1. A grain boundary map*
+*Figure 1. A grain boundary/size map*
 
-These measures are mostly made on digital images consisting of pixels, known as a [raster graphic image](https://en.wikipedia.org/wiki/Raster_graphics). For example, in an 8-bit grayscale image, each pixel contains three values of information: its location in the image -their x and y coordinates- and its value of grey in a range that goes from 0 (black) to 255 (white) (i.e. it allows 256 different grey intensities). In a  binary image, commonly used for grain boundary maps (Fig. 1), only two possible values exist, 0 for black pixels (the grains) and 1 for white pixels (the grain boundary).
+Briefly, the grain size maps used to calculate the grain size are [binary images](https://en.wikipedia.org/wiki/Binary_image), where only two possible values exist, 0 for black pixels (the grains) and 1 for white pixels (the grain boundary). The list of techniques that allow the transition from a raw image to a grain boundary/size map, known as grain segmentation and binarization, is extensive and highly dependent on the image source. A discussion of these grain segmentation methods is beyond the scope of this tutorial and the reader is referred to the two references cited at the end of this section. Instead, this tutorial will focus on showing, in a very general way, some things to keep in mind when working with binary grain maps and how to perform basic measurements using the ImageJ software.
 
-One of the key points about raster images is that they are resolution-dependent. This is each pixel has a physical dimension and, hence, the resolution depends on the number of pixels per unit area or length; it is usually measured in pixel per (square) inch (PPI) (see [Image resolution](https://en.wikipedia.org/wiki/Image_resolution) and [Pixel density](https://en.wikipedia.org/wiki/Pixel_density)). This concept is key as the resolution of the raw image -the image obtained directly from the device attached to the microscope- will limit the precision of the measures. Knowing the size of the pixels is therefore essential and makes it possible to set the scale of the image to correctly measure the areas of the grain sections. So be sure to track the resolution of the image at each step, from the raw image you get from the microscope to the grain boundary map on which you make the measurements.
-
-> [!IMPORTANT]
-> It is important not to confuse the pixel resolution with the actual spatial resolution of the image. Spatial resolution refers to the true resolution of the image and this is not only limited by pixel density but also physically. For example, conventional SEM techniques have a maximum spatial resolution depending on acquisition conditions, with a maximum spatial resolution around 50 to 100 nm whatever the pixels in the image recorded. In optics, the resolution is approximated by *R = 0.61λ / A*, where *λ* is the wavelength of the light, typically taken as 0.4 μm, and *A* is the numerical aperture of the lens system. For more information see [here](https://en.wikipedia.org/wiki/Diffraction-limited_system)
->
-> As an example, think in a digital image of a square inch in size and made of just one black pixel (i.e. with a resolution of PPI = 1). If we double the resolution of the image, we will obtain the same image but now formed by four black pixels instead of one. The new pixel resolution per unit length will be PPI = 2 (or 4 per unit area), however, the spatial resolution of the image remains the same. Strictly speaking, spatial resolution refers to the number of independent pixel values per unit area/length.
-
-The list of techniques that make possible the transition from a raw image to a grain boundary map, known as grain segmentation, is extensive and depends largely on the image source. Thus, digital images may come from a transmission or reflected light microscopy, semi-automatic techniques coupled to light microscopy such as the CIP method (e.g. Heilbronner 2000), electron microscopy either from BSD images or EBSD maps or even from electron microprobes through compositional mapping. All these techniques produce images with variable features and artefacts (i.e. different resolutions, colour *vs* greyscale, nature of the artefacts, grain size boundary *vs* phase maps, etc.). Addressing these segmentation methods is beyond the scope of this tutorial and the reader is referred to the two references cited at the end of this document. This tutorial focuses instead on showing in a very general way the features of grain boundary maps and how to measure their characteristics with the ImageJ software.
-
-Once the grain segmentation is done, it is crucial to ensure that the pixel boundaries of the grain are at least two or three pixels wide (Fig. 2). This will prevent the formation of undesirable artefacts since when two black pixels belonging to two different grains are placed adjacent to each other, both grains will be considered the same grain by the image analysis software.
+Once the grain segmentation is done, it is crucial to ensure that the pixel boundaries of the grains are at least two or three pixels wide (Fig. 2). This will prevent the formation of unwanted artefacts, since if two black pixels belonging to two different grains are placed next to each other, both grains will be considered to be the same grain by the image analysis software.
 
 <img src="https://raw.githubusercontent.com/marcoalopez/GrainSizeTools/master/FIGURES/Fig_PS_pixels.png" width="500">  
 
-*Figure 2. Detail of grain boundaries in a grain boundary map. The figure shows the boundaries (in white) between three grains in a grain boundary map. The squares represent the pixels in the image. The boundaries are two to three pixels wide approximately.*
+_Figure 2. Detail of grain boundaries in a binary grain map. The figure shows the boundaries (in white) between three grains in a grain boundary map. The squares represent the pixels in the image. The boundaries are two to three pixels wide approximately._
+
+> [!CAUTION]
+> Be sure to track the resolution of the image at each step, from the raw image you get from the microscope to the final binary grain map on which you will make the measurements. Knowing the size of the pixels is essential and will allow you to set the scale of the image to correctly measure the areas of the grain sections. 
+
+> [!TIP]
+> Although the following section only shows how to measure grain size from binary grain maps, if you are working with optical images you can do all the pre-processing, i.e. segmentation and binary image creation, within the ImageJ application.
 
 ## *Measuring the areas of the grain profiles*
 
@@ -55,7 +52,7 @@ Once the grain segmentation is done, it is crucial to ensure that the pixel boun
 
 ## *List of useful references*
 
-**Note**: This list of references is not intended to be exhaustive in any way. It simply reflects some books, articles or websites that I find interesting on the topic. I intend to expand this list over time. Regarding the ImageJ application, there are many tutorials on the web, see for example [here](http://imagej.nih.gov/ij/docs/index.html) or [here](http://imagej.net/Category:Tutorials)
+**Note**: This list of references is by no means exhaustive. It simply reflects some books, articles or websites that I find interesting on the subject. I intend to extend this list over time. Regarding the ImageJ/Fiji application, there are many books and tutorials available on the web.
 
 > Russ, J.C., 2011. **The image processing handbook**. CRC Press. Taylor & Francis Group
 >

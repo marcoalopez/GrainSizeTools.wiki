@@ -2,7 +2,7 @@
 The script serves three primary goals:
 
 - Promoting best practices and reproducibility in grain size analysis through robust statistics. It aims to avoid manual steps during data processing and advocates for standard procedures in grain size characterization.
-- Maintaining a curated and up-to-date database of grain-size-based paleopiezometers for various mineral phases.
+- Maintaining a curated and up-to-date database piezometric relationships based on recrystallised grain size for various mineral phases.
 - Providing a platform for the implementation and testing of new methods  for grain size characterization in recrystallized materials
 
 Specifically, this script is designed for individuals who:
@@ -34,9 +34,7 @@ In essence, the non-summing to one outcome is a consequence of a deliberate norm
 
 ## Specifying Script Version in Publications  
 
-Yes, it is highly recommended to specify the version of the script used in a publication. This practice helps ensure transparency and allows others to replicate your results. Bugs or updates in script versions may impact the outcomes, and version information aids in tracking and correcting any issues.
-
-When indicating the version in your manuscript, consider the following format: *"...we used the GrainSizeTools script version x..."* and then refer to the general citation:
+If you use this script, it is strongly recommended that you specify the version used in your paper, thesis, report, etc. This practice helps ensure transparency and allows others to reproduce your results. Silent bugs in code happen all the time and may (or may not) affect your results. Providing information about the version used will help make your work future-proof, and if there were errors in the calculation, they can be easily corrected from your original data. When indicating the version in your manuscript, consider the following format: *"...we used the GrainSizeTools script version x..."* and then refer to the general citation:
 
 Lopez-Sanchez, Marco A. (2018). GrainSizeTools: a Python script for grain size analysis and paleopiezometry based on grain size. _Journal of Open Source Software_, 3(30), 863, https://doi.org/10.21105/joss.00863
 
